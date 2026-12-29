@@ -86,7 +86,7 @@ export function run(cfg, { rest = [], flags = {}, opts = {} } = {}) {
       return EXIT.OK
     }
     log.warn('easy: 呢个系压缩包版，请下载最新 Release 解压覆盖（保留 state 同 agarmor.config.json）：' + RELEASES)
-    log.info('      Windows 新手可直接打开 00-点我开始.cmd，按 [9] 会自动下载并套用')
+    log.info('      Windows 新手可直接打开 00-START-HERE.cmd，按 [9] 会自动下载并套用')
     return EXIT.ACTION
   }
 
@@ -122,7 +122,7 @@ export function run(cfg, { rest = [], flags = {}, opts = {} } = {}) {
       log.ok('easy: 自检通过，代理在线')
       return EXIT.OK
     }
-    log.warn('easy: 自检或代理状态需要注意，可跑 agarmor doctor 或修正代理.cmd')
+    log.warn('easy: 自检或代理状态需要注意，可跑 agarmor doctor 或fix-proxy.cmd')
     return EXIT.ACTION
   }
 

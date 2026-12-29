@@ -106,7 +106,7 @@ if ($ok) {
     Pause-End
     exit 0
   }
-  Write-Host '[!] 文件已升级，但套用步骤有警告。请再双击一次 安装.cmd 完成全量安装。' -ForegroundColor Yellow
+  Write-Host '[!] 文件已升级，但套用步骤有警告。请再双击一次 install.cmd 完成全量安装。' -ForegroundColor Yellow
   Pause-End
   exit 1
 }

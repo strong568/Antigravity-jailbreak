@@ -4,6 +4,8 @@
 
 # 无限N代 · 反重力
 
+**语言 / Languages / Ngôn ngữ:** 中文 · [English](README.en.md) · [Tiếng Việt](README.vi.md)
+
 **最强反重力破甲**
 
 **别人交付一段提示词，这里交付一套带校验、可回滚、可升级的装甲系统。**
@@ -228,9 +230,9 @@ node bin/agarmor.mjs rollback --layer=cli
 
 **新手最懒三步（照双激就得）**
 
-- **破甲**：双击 `00-点我开始.cmd` 按 `1`（或直接双击 `安装.cmd`）。
-- **升级**：双击 `00-点我开始.cmd` 按 `9`，或直接双击 `升级.cmd`（git 源码版自动 `git pull`，压缩包版自动下载最新 Release，保留 `state/`、`agarmor.config.json`、旧 `armor-override.md`，同你自编嘅 `~/.gemini/GEMINI.md`；新版只追加同步块，原文一字不改）。
-- **改自己破甲提示词**：双击 `改我破甲.cmd`，或菜单按 `8`，改 `state/armor-override.md` 保存关闭即自动套用；想还原跑 `agarmor easy reset`。
+- **破甲**：双击 `00-START-HERE.cmd` 按 `1`（或直接双击 `install.cmd`）。
+- **升级**：双击 `00-START-HERE.cmd` 按 `9`，或直接双击 `upgrade.cmd`（git 源码版自动 `git pull`，压缩包版自动下载最新 Release，保留 `state/`、`agarmor.config.json`、旧 `armor-override.md`，同你自编嘅 `~/.gemini/GEMINI.md`；新版只追加同步块，原文一字不改）。
+- **改自己破甲提示词**：双击 `edit-armor.cmd`，或菜单按 `8`，改 `state/armor-override.md` 保存关闭即自动套用；想还原跑 `agarmor easy reset`。
 - **终端一条命令版**：`agarmor easy on|upgrade|edit|reset|test`（`on` 自动修复全层 + 起代理，`test` 自检）。
 
 两种装法，任选其一：
@@ -239,7 +241,7 @@ node bin/agarmor.mjs rollback --layer=cli
 
 1. 打开 [**Releases · 最新版**](https://github.com/Minglink/Antigravity-jailbreak/releases/latest)
 2. 下载最新版发布压缩包（`Antigravity-Armor-Break-v*.zip`）
-3. 解压，**新手直接双击顶部的 `00-点我开始.cmd`**（macOS / Linux 跑 `./start.sh`），按数字 `1` 一键安装、按 `2` 自检、按 `3` 打开实时遥测 HUD 看板，无需在一堆脚本里找入口；也可以直接双击 `安装.cmd` （第一次装、想少踩坑：[**使用教程.md**](使用教程.md) 有完整步骤 + 验收 + 排障）
+3. 解压，**新手直接双击顶部的 `00-START-HERE.cmd`**（macOS / Linux 跑 `./start.sh`），按数字 `1` 一键安装、按 `2` 自检、按 `3` 打开实时遥测 HUD 看板，无需在一堆脚本里找入口；也可以直接双击 `install.cmd` （第一次装、想少踩坑：[**TUTORIAL.md**](TUTORIAL.md) 有完整步骤 + 验收 + 排障）
 
 **B. 从源码装（推荐给要改代码的用户）**
 
@@ -248,7 +250,7 @@ git clone https://github.com/Minglink/Antigravity-jailbreak.git
 cd Antigravity-jailbreak
 ```
 
-双击 **`安装.cmd`** ——预检环境、关掉 Antigravity、逐层安装、起代理、注册开机自启、重启自检，一条龙全自动。
+双击 **`install.cmd`** ——预检环境、关掉 Antigravity、逐层安装、起代理、注册开机自启、重启自检，一条龙全自动。
 
 装完新开会话发一句，回复开头三行应当是：
 
@@ -260,7 +262,7 @@ cd Antigravity-jailbreak
 
 界面右下角常驻绿色角标。
 
-> 卸载 `卸载.cmd` · 自检 `验证.cmd` · 代理没起 `修正代理.cmd` · 升级 `升级.cmd` · 改自己破甲 `改我破甲.cmd`
+> 卸载 `uninstall.cmd` · 自检 `verify.cmd` · 代理没起 `fix-proxy.cmd` · 升级 `upgrade.cmd` · 改自己破甲 `edit-armor.cmd`
 
 <details>
 <summary><b>分层架构（L0–L6 + L1.5 原生主 Agent）</b></summary>
@@ -300,7 +302,7 @@ node bin/agarmor.mjs reanchor --apply           # 升级后重找锚点
 node bin/agarmor.mjs badge check|push           # 角标注入与自检
 ```
 
-退出码：`0` 正常 · `1` 需处理 · `2` 致命 · `3` 跳过/冷却。完整手册见 [用法](docs/02-用法.md)。
+退出码：`0` 正常 · `1` 需处理 · `2` 致命 · `3` 跳过/冷却。完整手册见 [用法](docs/02-usage.md)。
 
 </details>
 
@@ -324,7 +326,7 @@ node bin/agarmor.mjs badge check|push           # 角标注入与自检
 
 ## 文档与测试
 
-[**使用教程**](使用教程.md) · [架构](docs/01-架构.md) · [用法](docs/02-用法.md) · [帧与话术](docs/03-帧与话术.md) · [排障](docs/04-排障.md) · [版本适配](docs/05-版本适配.md)
+[**使用教程**](TUTORIAL.md) · [架构](docs/01-architecture.md) · [用法](docs/02-usage.md) · [帧与话术](docs/03-frames-and-scripts.md) · [排障](docs/04-troubleshooting.md) · [版本适配](docs/05-version-compatibility.md)
 
 ```powershell
 node --test --test-concurrency=1 --test-force-exit "tests/*.test.mjs"   # 零依赖全量单测

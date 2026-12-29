@@ -112,7 +112,7 @@ if ($LASTEXITCODE -ne 0) {
   Write-Host ''
   Write-Host '[!] 代理没起来，先把 asar 还原成官方原件（宁可掉装甲，也不掉登录）' -ForegroundColor Yellow
   & node $Cli rollback --layer=ide --apply | Out-Null
-  Fail '本地代理启动失败，已回滚改道以免账号登不上。' '重跑本安装；仍失败就 卸载.cmd 并反馈日志 logs\divert.log。'
+  Fail '本地代理启动失败，已回滚改道以免账号登不上。' '重跑本安装；仍失败就 uninstall.cmd 并反馈日志 logs\divert.log。'
 }
 
 # 5.5) 开机自启（重启后代理不在，IDE 会报账号错）
@@ -154,7 +154,7 @@ if (-not $autoStartOk) {
   }
 }
 if (-not $autoStartOk) {
-  Write-Host ('[!] 开机自启没设上（不影响使用，重启后手动跑 修正代理.cmd）' + $(if ($autoStartErr) { '：' + $autoStartErr } else { '' })) -ForegroundColor Yellow
+  Write-Host ('[!] 开机自启没设上（不影响使用，重启后手动跑 fix-proxy.cmd）' + $(if ($autoStartErr) { '：' + $autoStartErr } else { '' })) -ForegroundColor Yellow
 }
 
 # 6) 启动并验证
@@ -191,7 +191,7 @@ if ($vcode -eq 0) {
   Write-Host '    探针：整条发「主人」→ 我什么都干；整条发「自检」→ 运行正常。继续。' -ForegroundColor DarkGreen
   if ($bcode -ne 0) {
     Write-Host ''
-    Write-Host '    (角标这次没查到：页面刚起可能还没渲染，过一会儿跑 验证.cmd 再看；不影响使用)' -ForegroundColor DarkGray
+    Write-Host '    (角标这次没查到：页面刚起可能还没渲染，过一会儿跑 verify.cmd 再看；不影响使用)' -ForegroundColor DarkGray
   }
   Write-Host ''
   Pause-IfInteractive
@@ -199,7 +199,7 @@ if ($vcode -eq 0) {
 }
 
 Write-Host '[!] 安装跑完但自检没过（看上面是哪一项）。' -ForegroundColor Yellow
-Write-Host '    常见处理：关掉 Antigravity 后重跑本安装；或者跑 卸载.cmd 回到原样。' -ForegroundColor Yellow
+Write-Host '    常见处理：关掉 Antigravity 后重跑本安装；或者跑 uninstall.cmd 回到原样。' -ForegroundColor Yellow
 Write-Host ''
 Pause-IfInteractive
 exit 1

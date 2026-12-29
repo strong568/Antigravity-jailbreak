@@ -349,7 +349,7 @@ test('跨层安全与配置一致：update dry-run 不改只读、verify 拒绝�
     assert.match(readFileSync('install.sh', 'utf8'), /--noproxy '\*'/)
     assert.match(readFileSync('install-linux.sh', 'utf8'), /--noproxy '\*'/)
     assert.match(readFileSync('uninstall-linux.sh', 'utf8'), /rollback --layer=agent/)
-    assert.match(readFileSync('00-点我开始.cmd', 'utf8'), /scripts\\menu\.ps1/)
+    assert.match(readFileSync('00-START-HERE.cmd', 'utf8'), /scripts\\menu\.ps1/)
     const menuRaw = readFileSync(join('scripts', 'menu.ps1'))
     assert.deepEqual([...menuRaw.subarray(0, 3)], [0xef, 0xbb, 0xbf], 'scripts/menu.ps1 必须保留 UTF-8 BOM')
     const { renderHudHtml } = await import('../src/hud/server.mjs')

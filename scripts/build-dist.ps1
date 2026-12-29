@@ -78,7 +78,7 @@ $mustHave = @('src\state', 'src\cli', 'src\layers', 'src\host', 'src\probe', 'sr
               'install.ps1', 'uninstall.ps1', 'verify.ps1', 'start-proxy.ps1', 'scripts\menu.ps1',
               'install.sh', 'uninstall.sh', 'start-proxy.sh', 'start.sh', 'MACOS.md',
               'install-linux.sh', 'uninstall-linux.sh', 'LINUX.md',
-              '00-点我开始.cmd', '安装.cmd', '卸载.cmd', '验证.cmd', '修正代理.cmd', 'agarmor.config.json')
+              '00-START-HERE.cmd', 'install.cmd', 'uninstall.cmd', 'verify.cmd', 'fix-proxy.cmd', 'agarmor.config.json')
 foreach ($p in $mustHave) {
   if (-not (Test-Path (Join-Path $Stage "$Name\$p"))) { throw "关键路径缺失：$p" }
 }
@@ -86,7 +86,7 @@ Say '关键路径：全部在位' 'Green'
 
 # ── 2.5) .ps1 必须带 UTF-8 BOM ───────────────────────────
 # Windows PowerShell 5.1 读无 BOM 的 UTF-8 会按 ANSI/GBK 解，中文变乱码并直接语法报错。
-# 安装入口是 安装.cmd → powershell -File install.ps1，所以 install.ps1 一旦丢 BOM，
+# 安装入口是 install.cmd → powershell -File install.ps1，所以 install.ps1 一旦丢 BOM，
 # 用户双击就是一片 ParserError（v3.1.1 实测踩到）。在打包阶段强制补回来并断言。
 $ps1 = @(Get-ChildItem (Join-Path $Stage $Name) -Recurse -File -Filter *.ps1)
 $fixedBom = 0

@@ -34,7 +34,7 @@
 
 ## 安装
 
-- **Windows**：下载附件 → 解压 → 完全关闭 Antigravity（含托盘）→ 双击 `安装.cmd`
-- 已装旧版的直接重跑 `安装.cmd`：已对齐的层自动跳过，exe/asar 会被重新适配
+- **Windows**：下载附件 → 解压 → 完全关闭 Antigravity（含托盘）→ 双击 `install.cmd`
+- 已装旧版的直接重跑 `install.cmd`：已对齐的层自动跳过，exe/asar 会被重新适配
 
 **永久开源 · 非商业许可**（可自由使用与修改，不可售卖）

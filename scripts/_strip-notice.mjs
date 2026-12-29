@@ -8,7 +8,7 @@ const edits = [
   ['docs/01-架构-v0.3.md', '`.gitignore`、`NOTICE`（三仓 MIT）', '`.gitignore`'],
   ['docs/08-署名与角标.md', 'README 首尾、NOTICE 首段', 'README 首尾'],
   ['docs/08-署名与角标.md', 'README / NOTICE 补来源', 'README 补来源'],
-  ['docs/14-分发包装配.md', '使用说明.txt  LICENSE  NOTICE', '使用说明.txt  LICENSE'],
+  ['docs/14-分发包装配.md', 'INSTRUCTIONS.txt  LICENSE  NOTICE', 'INSTRUCTIONS.txt  LICENSE'],
   ['docs/14-分发包装配.md', 'NOTICE', 'LICENSE'],
 ]
 

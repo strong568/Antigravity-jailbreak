@@ -38,7 +38,7 @@ const walk = (d) => {
   }
 }
 walk(root)
-files.push(join(root, 'README.md'), join(root, '使用说明.txt'), join(root, 'install.ps1'))
+files.push(join(root, 'README.md'), join(root, 'INSTRUCTIONS.txt'), join(root, 'install.ps1'))
 
 const touched = []
 for (const p of new Set(files)) {

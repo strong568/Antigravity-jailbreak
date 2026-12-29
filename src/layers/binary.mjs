@@ -119,7 +119,7 @@ export function install(cfg, { apply = false, profile, force = false, forceForei
     const hasOrig = Boolean(originalKeyFor(cfg, cfg.binaryPath))
     if (!hasOrig) {
       log.warn('binary: 已装甲但原件库里没有对应原件 —— 卸载将无法还原 exe')
-      log.warn('        处置：先用 卸载.cmd 回官方，再重装；或把官方 language_server.exe 放回 resources\\bin')
+      log.warn('        处置：先用 uninstall.cmd 回官方，再重装；或把官方 language_server.exe 放回 resources\\bin')
       return { changed: false, reason: 'no-original', warning: true }
     }
     log.info('binary: already armored & clean (noop)')
